@@ -1,0 +1,11 @@
+/.venv*/
+/.libero-upstream/
+/.libero/
+/.pdf-preview/
+/datasets/
+/outputs/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/慧眼巧手_赛题说明.pdf
