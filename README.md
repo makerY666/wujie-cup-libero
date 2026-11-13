@@ -32,6 +32,28 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 
 默认依次加载三个任务的第 0 个官方初始状态，每个场景执行 5 步静止控制，读取环境的成功判定，并检查两路 128×128 RGB 图像、机械臂末端位置与姿态、夹爪状态。每个任务输出一行 JSON。`environment_check: passed` 表示仿真接口通过检查，静止动作下预期 `task_success` 为 `false`。用 `--help` 查看全部参数。
 
-本地运行配置由检查入口生成到 `.libero/config.yaml`。后续策略可沿用 `libero_challenge/smoke.py` 中的场景查找、初始化和 `env.step(action)` 调用。当前使用 `OSC_POSE` 控制器，动作包含位置增量、旋转增量和夹爪控制，共 7 维。正式提交需补齐策略或智能体代码、技术报告与实际测评结果。技术报告需说明方案、实现和运行方法，分析实验效果及不足，并列出引用与团队分工。
+本地运行配置由检查入口生成到 `.libero/config.yaml`。
+
+## 运行抓放策略
+
+```powershell
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate --episodes 50
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate --video
+```
+
+第一条命令各跑一个场景，第二条遍历每个场景的 50 个官方初始状态。使用 `--task` 选择单个任务，`--start` 指定起始状态。每轮输出任务是否达成、控制步数、抓取尝试次数和耗时。加 `--video` 会在 `outputs/videos/` 生成各轮 MP4。
+
+策略从自然语言确定抓取顺序，使用固定相机的 RGB-D 画面、相机标定和末端及夹爪反馈。控制器为 `OSC_POSE`，7 维动作包括位置增量、旋转增量和夹爪控制。默认动作上限分别为 220、280、520 步，另有 10 步用于场景稳定。可用 `--max-steps` 覆盖总步数上限。测评使用 `env.check_success()` 判定，策略的输入不读取物体位姿、目标谓词或初始状态索引。
+
+## DeepSeek 视觉定位对照
+
+```powershell
+.\.venv\Scripts\python.exe -m libero_challenge.deepseek
+```
+
+项目根目录 `.env` 中配置 `DEEPSEEK_API_KEY`。命令会把指定场景的仿真截图和任务指令发送到 DeepSeek 官方 API，用 `deepseek-flash`（DeepSeek V4.1 Flash）返回目标中心的像素坐标。默认三个场景各发一次，可用 `--task` 和 `--init-index` 选择测试样本。本地策略运行无需密钥和网络。
+
+调研、实现和测评记录见 [技术报告](docs/technical-report.md)。
 
 参考 [LIBERO 官方安装与任务示例](https://github.com/Lifelong-Robot-Learning/LIBERO#task) 和 [robosuite Windows 安装说明](https://github.com/ARISE-Initiative/robosuite/blob/master/docs/installation.md#installing-on-windows)。
