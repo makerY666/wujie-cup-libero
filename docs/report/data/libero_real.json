@@ -1,0 +1,472 @@
+{
+  "episodes": [
+    {
+      "success": true,
+      "steps": 458,
+      "reason": "ok",
+      "target_steps": [
+        456
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 0.0,
+      "automatic_score": 60.0,
+      "retries": 2,
+      "task": "T1",
+      "mode": "fixed03",
+      "init_state": 0,
+      "wall_seconds": 20.4,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 442,
+      "reason": "ok",
+      "target_steps": [
+        440
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 1.33,
+      "automatic_score": 61.33,
+      "retries": 2,
+      "task": "T1",
+      "mode": "fixed03",
+      "init_state": 1,
+      "wall_seconds": 19.2,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": false,
+      "steps": 254,
+      "reason": "place_failed",
+      "target_steps": [
+        null
+      ],
+      "completion_score": 0.0,
+      "efficiency_score": 0.0,
+      "automatic_score": 0.0,
+      "retries": 1,
+      "task": "T1",
+      "mode": "fixed03",
+      "init_state": 2,
+      "wall_seconds": 10.5,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 100,
+      "reason": "ok",
+      "target_steps": [
+        98
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "fixed10",
+      "init_state": 0,
+      "wall_seconds": 4.7,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 173,
+      "reason": "ok",
+      "target_steps": [
+        171
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 37.2,
+      "automatic_score": 97.2,
+      "retries": 0,
+      "task": "T1",
+      "mode": "fixed10",
+      "init_state": 1,
+      "wall_seconds": 7.5,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 136,
+      "reason": "ok",
+      "target_steps": [
+        134
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "fixed10",
+      "init_state": 2,
+      "wall_seconds": 6.4,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 100,
+      "reason": "ok",
+      "target_steps": [
+        98
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "wall_seconds": 4.5,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 173,
+      "reason": "ok",
+      "target_steps": [
+        171
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 37.2,
+      "automatic_score": 97.2,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "wall_seconds": 8.0,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 136,
+      "reason": "ok",
+      "target_steps": [
+        134
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "wall_seconds": 6.2,
+      "instruction": "pick up the black bowl from table center and place it on the plate"
+    },
+    {
+      "success": true,
+      "steps": 318,
+      "reason": "ok",
+      "target_steps": [
+        316
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 17.87,
+      "automatic_score": 77.87,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed03",
+      "init_state": 0,
+      "wall_seconds": 9.4,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 317,
+      "reason": "ok",
+      "target_steps": [
+        315
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 18.0,
+      "automatic_score": 78.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed03",
+      "init_state": 1,
+      "wall_seconds": 10.0,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 310,
+      "reason": "ok",
+      "target_steps": [
+        307
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 19.07,
+      "automatic_score": 79.07,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed03",
+      "init_state": 2,
+      "wall_seconds": 8.8,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 132,
+      "reason": "ok",
+      "target_steps": [
+        130
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed10",
+      "init_state": 0,
+      "wall_seconds": 4.3,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 133,
+      "reason": "ok",
+      "target_steps": [
+        131
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed10",
+      "init_state": 1,
+      "wall_seconds": 4.3,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 133,
+      "reason": "ok",
+      "target_steps": [
+        131
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "fixed10",
+      "init_state": 2,
+      "wall_seconds": 4.3,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 132,
+      "reason": "ok",
+      "target_steps": [
+        130
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "wall_seconds": 4.0,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 133,
+      "reason": "ok",
+      "target_steps": [
+        131
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "wall_seconds": 4.2,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 133,
+      "reason": "ok",
+      "target_steps": [
+        131
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "wall_seconds": 4.3,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "success": true,
+      "steps": 667,
+      "reason": "ok",
+      "target_steps": [
+        276,
+        665
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 27.83,
+      "automatic_score": 87.83,
+      "retries": 2,
+      "task": "T3",
+      "mode": "fixed03",
+      "init_state": 0,
+      "wall_seconds": 22.5,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": false,
+      "steps": 835,
+      "reason": "grasp_failed",
+      "target_steps": [
+        362,
+        null
+      ],
+      "completion_score": 30.0,
+      "efficiency_score": 17.93,
+      "automatic_score": 47.93,
+      "retries": 5,
+      "task": "T3",
+      "mode": "fixed03",
+      "init_state": 1,
+      "wall_seconds": 28.6,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": false,
+      "steps": 739,
+      "reason": "grasp_failed",
+      "target_steps": [
+        260,
+        null
+      ],
+      "completion_score": 30.0,
+      "efficiency_score": 20.0,
+      "automatic_score": 50.0,
+      "retries": 4,
+      "task": "T3",
+      "mode": "fixed03",
+      "init_state": 2,
+      "wall_seconds": 25.9,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 277,
+      "reason": "ok",
+      "target_steps": [
+        120,
+        273
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "fixed10",
+      "init_state": 0,
+      "wall_seconds": 9.8,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 270,
+      "reason": "ok",
+      "target_steps": [
+        115,
+        268
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "fixed10",
+      "init_state": 1,
+      "wall_seconds": 8.7,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 263,
+      "reason": "ok",
+      "target_steps": [
+        116,
+        261
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "fixed10",
+      "init_state": 2,
+      "wall_seconds": 8.8,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 277,
+      "reason": "ok",
+      "target_steps": [
+        120,
+        273
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "wall_seconds": 9.3,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 270,
+      "reason": "ok",
+      "target_steps": [
+        115,
+        268
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "wall_seconds": 8.2,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "success": true,
+      "steps": 263,
+      "reason": "ok",
+      "target_steps": [
+        116,
+        261
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "wall_seconds": 8.7,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    }
+  ]
+}

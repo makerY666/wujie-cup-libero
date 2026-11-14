@@ -57,3 +57,22 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 调研、实现和测评记录见 [技术报告](docs/technical-report.md)。
 
 参考 [LIBERO 官方安装与任务示例](https://github.com/Lifelong-Robot-Learning/LIBERO#task) 和 [robosuite Windows 安装说明](https://github.com/ARISE-Initiative/robosuite/blob/master/docs/installation.md#installing-on-windows)。
+
+## 控制层受控研究（补充）
+
+`docs/report/` 另收录一份独立的研究：用读取特权物体位姿的脚本控制器复现三题官方评测协议，
+量化控制层（步数模型、增益补偿、夹爪时序、路径拓扑）的改进空间。该研究不调用模型 API，
+结果为控制层上界，**不代表本仓库提交策略的正式成绩**。
+
+| 任务 | 官方示例 0.3 速度上限 | 最终配置（受控实验） |
+| --- | --- | --- |
+| 黑碗上盘 | 2/3，442～458 步 | 3/3，57 / 56 / 57 步 |
+| 汤罐入篮 | 3/3，310～318 步 | 3/3，99 / 98 / 98 步 |
+| 双物体入篮 | 1/3 | 3/3，184 / 181 / 170 步 |
+
+最终步数为参考步数的 0.19 / 0.33 / 0.30 倍，距自由空间下界 7～10%。
+
+- 报告 PDF / DOCX：[docs/report/control-study.pdf](docs/report/control-study.pdf) · [docs/report/control-study.docx](docs/report/control-study.docx)
+- 报告 Markdown 全文与说明：[docs/report/report.md](docs/report/report.md) · [docs/report/README.md](docs/report/README.md)
+- 实验脚本：[experiments/](experiments/)（标定、评测、优化、模型拟合）
+- 原始数据：[docs/report/data/](docs/report/data/)

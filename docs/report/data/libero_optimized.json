@@ -1,0 +1,1043 @@
+{
+  "episodes": [
+    {
+      "success": true,
+      "steps": 98,
+      "reason": "ok",
+      "target_steps": [
+        98
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "stalls": 0,
+      "path": 0.6754,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.1345,
+            0.08,
+            -0.1835
+          ],
+          "steps": 24,
+          "path": 0.2545,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0045,
+            -0.0008,
+            -0.0528
+          ],
+          "steps": 6,
+          "path": 0.0476,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0042,
+            -0.0002,
+            0.0832
+          ],
+          "steps": 9,
+          "path": 0.0783,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1434,
+            0.1773,
+            -0.004
+          ],
+          "steps": 17,
+          "path": 0.226,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0031,
+            0.0032,
+            -0.0513
+          ],
+          "steps": 20,
+          "path": 0.0593,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 2
+        }
+      ],
+      "wall_seconds": 2.9
+    },
+    {
+      "success": true,
+      "steps": 95,
+      "reason": "ok",
+      "target_steps": [
+        95
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "stalls": 1,
+      "path": 0.6528,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.1275,
+            0.0647,
+            -0.1785
+          ],
+          "steps": 23,
+          "path": 0.2401,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0048,
+            -0.0007,
+            -0.053
+          ],
+          "steps": 6,
+          "path": 0.0476,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.004,
+            -0.0001,
+            0.0831
+          ],
+          "steps": 9,
+          "path": 0.0781,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1397,
+            0.1817,
+            -0.004
+          ],
+          "steps": 17,
+          "path": 0.2283,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0012,
+            0.0034,
+            -0.0523
+          ],
+          "steps": 17,
+          "path": 0.047,
+          "ok": false
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 3
+        }
+      ],
+      "wall_seconds": 2.8
+    },
+    {
+      "success": true,
+      "steps": 111,
+      "reason": "ok",
+      "target_steps": [
+        111
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T1",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "stalls": 1,
+      "path": 0.6918,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.123,
+            0.0756,
+            -0.1791
+          ],
+          "steps": 23,
+          "path": 0.2409,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0043,
+            -0.0008,
+            -0.0527
+          ],
+          "steps": 6,
+          "path": 0.0475,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.004,
+            -0.0001,
+            0.0831
+          ],
+          "steps": 9,
+          "path": 0.0782,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1268,
+            0.1875,
+            -0.004
+          ],
+          "steps": 34,
+          "path": 0.2504,
+          "ok": false
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0173,
+            -0.0061,
+            -0.0635
+          ],
+          "steps": 17,
+          "path": 0.0661,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 2
+        }
+      ],
+      "wall_seconds": 3.4
+    },
+    {
+      "success": true,
+      "steps": 118,
+      "reason": "ok",
+      "target_steps": [
+        118
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "stalls": 0,
+      "path": 1.0516,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.0329,
+            -0.2343,
+            -0.118
+          ],
+          "steps": 20,
+          "path": 0.2795,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0017,
+            -0.0039,
+            -0.0535
+          ],
+          "steps": 8,
+          "path": 0.0512,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0004,
+            0.0028,
+            0.0827
+          ],
+          "steps": 9,
+          "path": 0.0778,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1336,
+            0.4906,
+            0.1599
+          ],
+          "steps": 40,
+          "path": 0.5803,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0031,
+            0.0024,
+            -0.0578
+          ],
+          "steps": 11,
+          "path": 0.0557,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 10
+        }
+      ],
+      "wall_seconds": 2.2
+    },
+    {
+      "success": true,
+      "steps": 119,
+      "reason": "ok",
+      "target_steps": [
+        119
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "stalls": 0,
+      "path": 1.0619,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.0296,
+            -0.2374,
+            -0.1302
+          ],
+          "steps": 20,
+          "path": 0.2857,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0023,
+            -0.0052,
+            -0.0531
+          ],
+          "steps": 8,
+          "path": 0.051,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0009,
+            0.0031,
+            0.0824
+          ],
+          "steps": 9,
+          "path": 0.0776,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1335,
+            0.4956,
+            0.1599
+          ],
+          "steps": 40,
+          "path": 0.5838,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0034,
+            0.0036,
+            -0.0575
+          ],
+          "steps": 12,
+          "path": 0.0566,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 10
+        }
+      ],
+      "wall_seconds": 2.3
+    },
+    {
+      "success": true,
+      "steps": 119,
+      "reason": "ok",
+      "target_steps": [
+        119
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 0,
+      "task": "T2",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "stalls": 0,
+      "path": 1.0662,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            0.029,
+            -0.2404,
+            -0.1358
+          ],
+          "steps": 21,
+          "path": 0.2943,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0016,
+            -0.0023,
+            -0.0535
+          ],
+          "steps": 8,
+          "path": 0.0509,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0004,
+            0.0027,
+            0.0827
+          ],
+          "steps": 9,
+          "path": 0.0778,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1275,
+            0.4919,
+            0.1599
+          ],
+          "steps": 40,
+          "path": 0.5797,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0029,
+            0.0027,
+            -0.058
+          ],
+          "steps": 11,
+          "path": 0.0561,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 10
+        }
+      ],
+      "wall_seconds": 2.3
+    },
+    {
+      "success": true,
+      "steps": 234,
+      "reason": "ok",
+      "target_steps": [
+        110,
+        234
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 0,
+      "stalls": 0,
+      "path": 1.8021,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            -0.0546,
+            -0.1492,
+            -0.1349
+          ],
+          "steps": 19,
+          "path": 0.2225,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0036,
+            -0.0003,
+            -0.0519
+          ],
+          "steps": 7,
+          "path": 0.0478,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0001,
+            0.0025,
+            0.0824
+          ],
+          "steps": 10,
+          "path": 0.0789,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0983,
+            0.42,
+            0.1585
+          ],
+          "steps": 34,
+          "path": 0.4968,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0021,
+            0.0037,
+            -0.0586
+          ],
+          "steps": 10,
+          "path": 0.0571,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 18
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0012,
+            -0.0007,
+            0.0503
+          ],
+          "steps": 7,
+          "path": 0.0457,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.11,
+            -0.2129,
+            -0.1701
+          ],
+          "steps": 25,
+          "path": 0.3246,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0036,
+            0.0006,
+            -0.052
+          ],
+          "steps": 8,
+          "path": 0.0496,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0005,
+            0.0002,
+            0.0829
+          ],
+          "steps": 10,
+          "path": 0.0791,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1148,
+            0.2151,
+            0.1591
+          ],
+          "steps": 30,
+          "path": 0.3195,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0027,
+            -0.0019,
+            -0.0626
+          ],
+          "steps": 7,
+          "path": 0.0593,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 9
+        }
+      ],
+      "wall_seconds": 4.9
+    },
+    {
+      "success": true,
+      "steps": 227,
+      "reason": "ok",
+      "target_steps": [
+        104,
+        227
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 1,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 1,
+      "stalls": 0,
+      "path": 1.7429,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            -0.0495,
+            -0.1412,
+            -0.108
+          ],
+          "steps": 17,
+          "path": 0.1964,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0049,
+            -0.0009,
+            -0.0512
+          ],
+          "steps": 7,
+          "path": 0.0474,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0,
+            0.0024,
+            0.0824
+          ],
+          "steps": 10,
+          "path": 0.0787,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1181,
+            0.3872,
+            0.1586
+          ],
+          "steps": 31,
+          "path": 0.4681,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0024,
+            0.0045,
+            -0.0584
+          ],
+          "steps": 9,
+          "path": 0.0559,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 18
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0004,
+            -0.0014,
+            0.0491
+          ],
+          "steps": 7,
+          "path": 0.0447,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.1059,
+            -0.2156,
+            -0.1702
+          ],
+          "steps": 25,
+          "path": 0.3253,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0032,
+            0.0005,
+            -0.0522
+          ],
+          "steps": 8,
+          "path": 0.0497,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0005,
+            0.0004,
+            0.0828
+          ],
+          "steps": 10,
+          "path": 0.0792,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.1103,
+            0.2173,
+            0.1589
+          ],
+          "steps": 29,
+          "path": 0.3171,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0037,
+            -0.0025,
+            -0.0635
+          ],
+          "steps": 7,
+          "path": 0.0597,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 9
+        }
+      ],
+      "wall_seconds": 4.7
+    },
+    {
+      "success": true,
+      "steps": 269,
+      "reason": "ok",
+      "target_steps": [
+        105,
+        269
+      ],
+      "completion_score": 60.0,
+      "efficiency_score": 40.0,
+      "automatic_score": 100.0,
+      "retries": 2,
+      "task": "T3",
+      "mode": "adaptive1",
+      "init_state": 2,
+      "stalls": 0,
+      "path": 1.8657,
+      "segments": [
+        {
+          "kind": "move",
+          "delta": [
+            -0.0428,
+            -0.1236,
+            -0.1224
+          ],
+          "steps": 17,
+          "path": 0.1874,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0047,
+            -0.0005,
+            -0.0514
+          ],
+          "steps": 7,
+          "path": 0.0478,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0006,
+            0.0025,
+            0.0826
+          ],
+          "steps": 10,
+          "path": 0.0791,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0842,
+            0.388,
+            0.1585
+          ],
+          "steps": 32,
+          "path": 0.4623,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0016,
+            0.0024,
+            -0.0591
+          ],
+          "steps": 9,
+          "path": 0.0561,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 18
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0011,
+            -0.0009,
+            0.0497
+          ],
+          "steps": 7,
+          "path": 0.0452,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0648,
+            -0.2247,
+            -0.1702
+          ],
+          "steps": 23,
+          "path": 0.3107,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0049,
+            0.0003,
+            -0.0513
+          ],
+          "steps": 7,
+          "path": 0.0471,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0108,
+            -0.0082,
+            0.0682
+          ],
+          "steps": 8,
+          "path": 0.0648,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 8
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0018,
+            0.0,
+            -0.027
+          ],
+          "steps": 5,
+          "path": 0.0218,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0002,
+            0.0,
+            -0.0633
+          ],
+          "steps": 7,
+          "path": 0.0585,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": 1.0,
+          "steps": 20
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0034,
+            0.0009,
+            0.0868
+          ],
+          "steps": 10,
+          "path": 0.0828,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            0.0656,
+            0.226,
+            0.1592
+          ],
+          "steps": 19,
+          "path": 0.2936,
+          "ok": true
+        },
+        {
+          "kind": "move",
+          "delta": [
+            -0.0026,
+            0.0045,
+            -0.0626
+          ],
+          "steps": 10,
+          "path": 0.0625,
+          "ok": true
+        },
+        {
+          "kind": "gripper",
+          "value": -1.0,
+          "steps": 12
+        }
+      ],
+      "wall_seconds": 5.8
+    }
+  ]
+}

@@ -9,3 +9,7 @@ __pycache__/
 .env
 .env.*
 /慧眼巧手_赛题说明.pdf
+/.envtools/
+/libero-env/
+/third_party/
+/.repo/

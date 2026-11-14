@@ -1,0 +1,357 @@
+{
+  "task": "T1",
+  "mode": "adaptive1",
+  "episodes": [
+    {
+      "init_state": 0,
+      "success": true,
+      "steps": 100,
+      "straight_sum": 7.5241999999999996,
+      "path_sum": 0.8362999999999999,
+      "records": [
+        {
+          "phase": "move",
+          "delta": [
+            0.1345,
+            0.08,
+            -0.1135
+          ],
+          "straight": 0.1933,
+          "path": 0.2052,
+          "steps": 14,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0044,
+            -0.0016,
+            -0.1206
+          ],
+          "straight": 0.1207,
+          "path": 0.1209,
+          "steps": 13,
+          "ok": true
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            1.0749,
+            0.9239,
+            0.045
+          ],
+          "straight": 1.4181,
+          "path": 0.0064,
+          "steps": 20,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0047,
+            -0.0005,
+            0.1404
+          ],
+          "straight": 0.1405,
+          "path": 0.1364,
+          "steps": 14,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.1455,
+            0.1776,
+            0.0121
+          ],
+          "straight": 0.2299,
+          "path": 0.2301,
+          "steps": 18,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0013,
+            0.0008,
+            -0.1222
+          ],
+          "straight": 0.1222,
+          "path": 0.1223,
+          "steps": 17,
+          "ok": true
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0727,
+            -1.2547,
+            -1.984
+          ],
+          "straight": 2.5809,
+          "path": 0.0101,
+          "steps": 2,
+          "ok": false
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0713,
+            -1.2556,
+            -1.9742
+          ],
+          "straight": 2.5733,
+          "path": 0.0007,
+          "steps": 1,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            -0.0027,
+            -0.0028,
+            0.1453
+          ],
+          "straight": 0.1453,
+          "path": 0.0042,
+          "steps": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "init_state": 1,
+      "success": true,
+      "steps": 173,
+      "straight_sum": 7.511,
+      "path_sum": 0.8271999999999999,
+      "records": [
+        {
+          "phase": "move",
+          "delta": [
+            0.1275,
+            0.0647,
+            -0.1085
+          ],
+          "straight": 0.1795,
+          "path": 0.1932,
+          "steps": 14,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0018,
+            -0.0014,
+            -0.1214
+          ],
+          "straight": 0.1214,
+          "path": 0.1211,
+          "steps": 13,
+          "ok": true
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            1.0755,
+            0.9422,
+            0.0453
+          ],
+          "straight": 1.4306,
+          "path": 0.0059,
+          "steps": 20,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.005,
+            -0.0003,
+            0.1405
+          ],
+          "straight": 0.1406,
+          "path": 0.1365,
+          "steps": 14,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.1413,
+            0.182,
+            0.0121
+          ],
+          "straight": 0.2308,
+          "path": 0.2275,
+          "steps": 17,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0024,
+            0.004,
+            -0.1212
+          ],
+          "straight": 0.1213,
+          "path": 0.1343,
+          "steps": 90,
+          "ok": false
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0728,
+            -1.2421,
+            -1.9851
+          ],
+          "straight": 2.5757,
+          "path": 0.0033,
+          "steps": 3,
+          "ok": false
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0753,
+            -1.2429,
+            -1.9869
+          ],
+          "straight": 2.5786,
+          "path": 0.001,
+          "steps": 1,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            -0.0111,
+            -0.0036,
+            0.132
+          ],
+          "straight": 0.1325,
+          "path": 0.0044,
+          "steps": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "init_state": 2,
+      "success": true,
+      "steps": 136,
+      "straight_sum": 7.500900000000001,
+      "path_sum": 0.8233999999999999,
+      "records": [
+        {
+          "phase": "move",
+          "delta": [
+            0.123,
+            0.0756,
+            -0.1091
+          ],
+          "straight": 0.181,
+          "path": 0.1893,
+          "steps": 13,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0047,
+            -0.0015,
+            -0.1206
+          ],
+          "straight": 0.1207,
+          "path": 0.1207,
+          "steps": 13,
+          "ok": true
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            1.0748,
+            0.9311,
+            0.045
+          ],
+          "straight": 1.4227,
+          "path": 0.006,
+          "steps": 20,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0044,
+            -0.0003,
+            0.1403
+          ],
+          "straight": 0.1403,
+          "path": 0.1362,
+          "steps": 14,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.1288,
+            0.1879,
+            0.0121
+          ],
+          "straight": 0.2281,
+          "path": 0.2266,
+          "steps": 17,
+          "ok": true
+        },
+        {
+          "phase": "move",
+          "delta": [
+            -0.0006,
+            0.0052,
+            -0.1228
+          ],
+          "straight": 0.1229,
+          "path": 0.1325,
+          "steps": 54,
+          "ok": true
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0562,
+            -1.2576,
+            -1.9827
+          ],
+          "straight": 2.5745,
+          "path": 0.006,
+          "steps": 3,
+          "ok": false
+        },
+        {
+          "phase": "gripper",
+          "delta": [
+            -1.0515,
+            -1.2559,
+            -1.9794
+          ],
+          "straight": 2.5692,
+          "path": 0.0024,
+          "steps": 1,
+          "ok": false
+        },
+        {
+          "phase": "move",
+          "delta": [
+            0.0028,
+            0.0012,
+            0.1414
+          ],
+          "straight": 0.1415,
+          "path": 0.0037,
+          "steps": 1,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
