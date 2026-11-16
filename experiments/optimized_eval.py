@@ -32,8 +32,10 @@ OPEN_STEPS = 12
 
 
 class OptimizedController(lce.ScriptedController):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, close_steps=CLOSE_STEPS, open_steps=OPEN_STEPS, **kwargs):
         super().__init__(*args, **kwargs)
+        self.close_steps = close_steps
+        self.open_steps = open_steps
         self.path = 0.0
         self.segments = []
 
@@ -94,7 +96,7 @@ class OptimizedController(lce.ScriptedController):
         for attempt in range(3):
             self.move_to([centre[0], centre[1] + offset, target_z - 0.004 * attempt],
                          -1.0, budget=45)
-            self.hold_gripper(1.0, CLOSE_STEPS)
+            self.hold_gripper(1.0, self.close_steps)
             before = self.aabb(obj)[0][2]
             self.move_to([centre[0], centre[1] + offset, target_z + LIFT], 1.0, budget=55)
             after = self.aabb(obj)[0][2]
@@ -122,14 +124,14 @@ class OptimizedController(lce.ScriptedController):
             if self.success:
                 return True
         self.move_to([release_xy[0], release_xy[1], release_z], 1.0, budget=50)
-        self.hold_gripper(-1.0, OPEN_STEPS)
+        self.hold_gripper(-1.0, self.open_steps)
         if self.success:
             return True
         self.move_to([release_xy[0], release_xy[1], release_z + 0.05], -1.0, budget=25)
         return self.success
 
 
-def run_episode(task, mode, init_state):
+def run_episode(task, mode, init_state, close_steps=CLOSE_STEPS, open_steps=OPEN_STEPS):
     env, states, task_obj = lce.create_env(task, task["max_steps"])
     try:
         obs = env.set_init_state(states[init_state])
@@ -137,15 +139,18 @@ def run_episode(task, mode, init_state):
             obs, _, _, _ = env.step([0, 0, 0, 0, 0, 0, -1])
         if env.check_success():
             raise ValueError("initial state already successful")
-        controller = OptimizedController(env, mode, task["max_steps"], task["reference"])
-        controller.refresh(obs)
-        controller.actions = 0
+        controller = OptimizedController(env, mode, task["max_steps"], task["reference"],
+                                         close_steps=close_steps, open_steps=open_steps)
+        lce.prime(controller, obs)
         started = time.monotonic()
         result = controller.run()
         result.update(task=task["key"], mode=mode, init_state=init_state,
                       stalls=getattr(controller, "stalls", 0),
                       path=round(controller.path, 4),
                       segments=controller.segments,
+                      close_steps=close_steps, open_steps=open_steps,
+                      reference_steps=[task["reference"]] * len(controller.target_steps),
+                      target_trace=controller.target_trace,
                       wall_seconds=round(time.monotonic() - started, 1))
         return result
     finally:
@@ -158,6 +163,10 @@ def main():
     parser.add_argument("--modes", default="adaptive1")
     parser.add_argument("--init-states", default="0,1,2")
     parser.add_argument("--out", default=str(ROOT / "report" / "analysis" / "libero_optimized.json"))
+    parser.add_argument("--close-steps", type=int, default=CLOSE_STEPS,
+                        help="Steps the gripper stays closed; 20 before the timing study, 12 after.")
+    parser.add_argument("--open-steps", type=int, default=OPEN_STEPS,
+                        help="Steps the gripper stays open on release; 18 before the timing study.")
     args = parser.parse_args()
     wanted = [task for task in lce.TASKS if task["key"] in args.tasks.split(",")]
     records = []
@@ -167,7 +176,7 @@ def main():
             for init_state in [int(v) for v in args.init_states.split(",")]:
                 print(f"== {task['key']} {mode} init={init_state}", flush=True)
                 try:
-                    result = run_episode(task, mode, init_state)
+                    result = run_episode(task, mode, init_state, args.close_steps, args.open_steps)
                 except BaseException as error:
                     result = {"task": task["key"], "mode": mode, "init_state": init_state,
                               "success": False, "steps": 0,

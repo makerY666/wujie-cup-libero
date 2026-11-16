@@ -33,6 +33,11 @@
 | `audit_trajectory.py` | 单局逐段审计（直距、实际路径、步数、是否受阻） |
 | `calibrate_model.py` | 步数模型拟合（α、尾项 τ、MAE）与四轮优化汇总，输出 `theory.json` |
 | `capture_scenes.py` | 采集三题双视角环境截图（报告图 4） |
+| `verify_scoring.py` | 用开发包 `evaluation_adapters/libero/scoring.py` 回放记录里的逐步目标轨迹，核对计分 |
+
+## 计分口径
+
+每局记录 `target_trace`，即每个控制步上各目标谓词是否成立。计分遵循官方规则：目标在本题结束时不再成立即失分；重新成立后，以最后一段连续成立的起点作为有效达成步数。脚本的 `report()` 与开发包 `GoalScore` 在 72 局轨迹上逐帧比对一致，可用 `verify_scoring.py` 复核。
 
 ## 运行示例
 
@@ -42,18 +47,33 @@ python experiments/libero_control_eval.py --tasks T1,T2,T3 \
   --modes fixed03,fixed10,adaptive1 --init-states 0,1,2 \
   --out docs/report/data/libero_real.json
 
-# 增益补偿
-python experiments/optimized_eval.py --tasks T1,T2,T3 --modes gc0275,gc030 \
-  --init-states 0,1,2 --out docs/report/data/libero_gaincomp.json
+# 停滞检测 + 短路径（夹爪时序沿用标定前的 20/18 步）
+python experiments/optimized_eval.py --tasks T1,T2,T3 --modes adaptive1 \
+  --init-states 0,1,2 --close-steps 20 --open-steps 18 \
+  --out docs/report/data/libero_optimized.json
 
-# 拓扑直连（最终配置）
+# 增益补偿（同上，夹爪 20/18 步）
+python experiments/optimized_eval.py --tasks T1,T2,T3 --modes gc0275,gc030 \
+  --init-states 0,1,2 --close-steps 20 --open-steps 18 \
+  --out docs/report/data/libero_gaincomp.json
+
+# 夹爪时序优化（12/12 步）
+python experiments/optimized_eval.py --tasks T1,T2,T3 --modes gc030 \
+  --init-states 0,1,2 --close-steps 12 --open-steps 12 \
+  --out docs/report/data/libero_final.json
+
+# 拓扑直连（最终配置，12/12 步）
 python experiments/topology_eval.py --tasks T1,T2,T3 --variants direct \
-  --init-states 0,1,2 --out docs/report/data/libero_topology.json
+  --init-states 0,1,2 --close-steps 12 --open-steps 12 \
+  --out docs/report/data/libero_topology.json
 
 # 标定与模型拟合
 python experiments/measure_step_gain.py
 python experiments/measure_gripper.py
 python experiments/calibrate_model.py
+
+# 计分核对（需要开发包的 evaluation_adapters）
+KIT_RA=<开发包目录> python experiments/verify_scoring.py docs/report/data/*.json
 ```
 
 `calibrate_model.py` 读取 `analysis/` 下的 JSON，默认路径指向工作区的 `report/analysis`；

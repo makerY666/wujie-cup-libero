@@ -54,7 +54,7 @@ class DirectController(opt.OptimizedController):
             if not ok:
                 if self.success:
                     return True
-            self.hold_gripper(1.0, opt.CLOSE_STEPS)
+            self.hold_gripper(1.0, self.close_steps)
             before = self.aabb(obj)[0][2]
             self.move_to([centre[0], centre[1] + offset, target_z + opt.LIFT], 1.0, budget=55)
             after = self.aabb(obj)[0][2]
@@ -90,14 +90,15 @@ class DirectController(opt.OptimizedController):
                 if self.success:
                     return True
             self.move_to([release_xy[0], release_xy[1], release_z], 1.0, budget=50)
-        self.hold_gripper(-1.0, opt.OPEN_STEPS)
+        self.hold_gripper(-1.0, self.open_steps)
         if self.success:
             return True
         self.move_to([release_xy[0], release_xy[1], release_z + 0.05], -1.0, budget=25)
         return self.success
 
 
-def run_episode(task, mode, init_state, direct, axis_gain):
+def run_episode(task, mode, init_state, direct, axis_gain,
+                close_steps=opt.CLOSE_STEPS, open_steps=opt.OPEN_STEPS):
     env, states, task_obj = lce.create_env(task, task["max_steps"])
     try:
         obs = env.set_init_state(states[init_state])
@@ -106,15 +107,18 @@ def run_episode(task, mode, init_state, direct, axis_gain):
         if env.check_success():
             raise ValueError("initial state already successful")
         controller = DirectController(env, mode, task["max_steps"], task["reference"],
-                                      direct=direct, axis_gain=axis_gain)
-        controller.refresh(obs)
-        controller.actions = 0
+                                      direct=direct, axis_gain=axis_gain,
+                                      close_steps=close_steps, open_steps=open_steps)
+        lce.prime(controller, obs)
         started = time.monotonic()
         result = controller.run()
         result.update(task=task["key"], mode=mode, init_state=init_state,
                       stalls=getattr(controller, "stalls", 0),
                       path=round(controller.path, 4),
                       segments=controller.segments,
+                      close_steps=close_steps, open_steps=open_steps,
+                      reference_steps=[task["reference"]] * len(controller.target_steps),
+                      target_trace=controller.target_trace,
                       wall_seconds=round(time.monotonic() - started, 1))
         return result
     finally:
@@ -127,6 +131,8 @@ def main():
     parser.add_argument("--variants", default="direct,axis,both")
     parser.add_argument("--init-states", default="0,1,2")
     parser.add_argument("--out", default=str(ROOT / "report" / "analysis" / "libero_topology.json"))
+    parser.add_argument("--close-steps", type=int, default=opt.CLOSE_STEPS)
+    parser.add_argument("--open-steps", type=int, default=opt.OPEN_STEPS)
     args = parser.parse_args()
     variants = {
         "direct": dict(direct=True, axis_gain=False),
@@ -140,7 +146,9 @@ def main():
             for init_state in [int(v) for v in args.init_states.split(",")]:
                 print(f"== {task['key']} {name} init={init_state}", flush=True)
                 try:
-                    result = run_episode(task, "gc030", init_state, **variants[name])
+                    result = run_episode(task, "gc030", init_state,
+                                         close_steps=args.close_steps, open_steps=args.open_steps,
+                                         **variants[name])
                     result["variant"] = name
                 except BaseException as error:
                     result = {"task": task["key"], "mode": "gc030", "init_state": init_state,

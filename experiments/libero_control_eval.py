@@ -118,6 +118,7 @@ class ScriptedController:
         self.success = False
         self.targets = None
         self.target_steps = [None] * len(env.env.parsed_problem["goal_state"])
+        self.target_trace = []
         self.obs = None
         self.retries = 0
         self.actions = 0
@@ -130,9 +131,14 @@ class ScriptedController:
         self.actions += 1
         self.env.sim.forward()
         states = native_targets(self.env)
+        # Official rule: a goal that stops holding loses its credit, and a goal
+        # that is restored is timed from the start of its final uninterrupted run.
         for index, state in enumerate(states):
-            if state and self.target_steps[index] is None:
+            if not state:
+                self.target_steps[index] = None
+            elif self.target_steps[index] is None:
                 self.target_steps[index] = self.actions
+        self.target_trace.append([bool(state) for state in states])
         self.success = bool(self.env.check_success())
         self.targets = states
         return self.success
@@ -275,6 +281,15 @@ class ScriptedController:
         }
 
 
+def prime(controller, obs):
+    """Load the settled observation and align scoring with control step 1."""
+    controller.refresh(obs)
+    controller.actions = 0
+    controller.target_steps = [None] * len(controller.target_steps)
+    controller.target_trace = []
+    return controller
+
+
 def run_episode(task, mode, init_state, max_steps):
     env, states, task_obj = create_env(task, max_steps)
     try:
@@ -286,12 +301,13 @@ def run_episode(task, mode, init_state, max_steps):
         if env.check_success():
             raise ValueError("initial state already successful")
         controller = ScriptedController(env, mode, max_steps, task["reference"])
-        controller.refresh(obs)
-        controller.actions = 0
+        prime(controller, obs)
         started = time.monotonic()
         result = controller.run()
         result.update(task=task["key"], mode=mode, init_state=init_state,
                       wall_seconds=round(time.monotonic() - started, 1),
+                      reference_steps=[task["reference"]] * len(controller.target_steps),
+                      target_trace=controller.target_trace,
                       instruction=task_obj.language)
         return result
     finally:

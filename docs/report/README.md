@@ -31,6 +31,7 @@
 - `gripper_timing.json`：夹爪闭合时序与最短保持步数
 - `trajectory_audit.json`：逐段轨迹审计（直距、路径、步数）
 - `theory.json`：步数模型拟合结果与四轮优化汇总
+- 各 `libero_*.json` 每局带 `target_trace`，逐控制步记录各目标是否成立，供计分复核
 
 ## 关键结果
 
@@ -56,3 +57,4 @@
 - 受控控制器从仿真器读取物体包围盒与位姿，因此其成功率是控制层上界，**不能与主报告的提交策略成绩混用**；
 - 实验中不调用任何模型 API，与提交策略的语言/视觉决策无关；
 - 步数按 `env.step` 计数，成功判定与计分沿用官方 BDDL 谓词与式 (1)。
+- 计分按官方规则实现：目标失效即时清零，重新满足后从最后一段连续成立处计时。72 局逐步轨迹已与开发包 `evaluation_adapters/libero/scoring.py` 逐帧核对一致，可用 `experiments/verify_scoring.py` 复核。
