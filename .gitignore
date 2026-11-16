@@ -13,3 +13,4 @@ __pycache__/
 /libero-env/
 /third_party/
 /.repo/
+robosuite.log
