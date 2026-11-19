@@ -1,0 +1,5 @@
+{
+  "time_seconds": 1800,
+  "package": "outputs/agent-generalization-v3.zip",
+  "scenes": "outputs/gen-v3-final-official/scenes.json"
+}

@@ -1,0 +1,16 @@
+{
+  "model": {
+    "name": "",
+    "api_url": "",
+    "api_key": ""
+  },
+  "agent": {
+    "model_fallback": true,
+    "api_timeout": 20,
+    "model_calls_per_task": 12,
+    "model_calls_per_round": 60,
+    "grasp_retries": 2,
+    "view_retries": 2,
+    "fast_pick_place": true
+  }
+}

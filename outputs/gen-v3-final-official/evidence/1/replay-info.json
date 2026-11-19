@@ -1,0 +1,24 @@
+{
+  "available": true,
+  "error": null,
+  "frames": 84,
+  "fps": 20,
+  "views": [
+    "agentview",
+    "robot0_eye_in_hand"
+  ],
+  "pixels": [
+    512,
+    256
+  ],
+  "source": "camera replay; policy uses independent frozen 128x128 observations",
+  "camera_pixels": [
+    256,
+    256
+  ],
+  "agent_input_pixels": [
+    128,
+    128
+  ],
+  "alignment": "frame 0 precedes action 1; frame n follows action n"
+}

@@ -34,17 +34,43 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 
 本地运行配置由检查入口生成到 `.libero/config.yaml`。
 
-## 运行抓放策略
+## 双路 JPEG 策略与打包
 
 ```powershell
-.\.venv\Scripts\python.exe -m libero_challenge.evaluate
-.\.venv\Scripts\python.exe -m libero_challenge.evaluate --episodes 50
-.\.venv\Scripts\python.exe -m libero_challenge.evaluate --video
+.\.venv\Scripts\python.exe -m libero_challenge.smoke --agent-check
+.\.venv\Scripts\python.exe -m scripts.package_agent --output outputs/agent-generalization-v3.zip
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate --package outputs/agent-generalization-v3.zip --group language
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate --package outputs/agent-generalization-v3.zip --group generalization --start 45 --seed 709 --episodes 3
+.\.venv\Scripts\python.exe -m libero_challenge.evaluate --package outputs/agent-generalization-v3.zip --group robustness --start 45 --seed 709 --episodes 3
 ```
 
-第一条命令各跑一个场景，第二条遍历每个场景的 50 个官方初始状态。使用 `--task` 选择单个任务，`--start` 指定起始状态。每轮输出任务是否达成、控制步数、抓取尝试次数和耗时。加 `--video` 会在 `outputs/videos/` 生成各轮 MP4。
+泛化 v3 的提交包可在仓库下载。[参赛 ZIP](outputs/agent-generalization-v3.zip) · [技术报告](docs/submission/wujie-v3-technical-report.pdf) · [技术学习与答辩指导](docs/submission/wujie-v3-defense-guide.pdf)
 
-策略从自然语言确定抓取顺序，使用固定相机的 RGB-D 画面、相机标定和末端及夹爪反馈。控制器为 `OSC_POSE`，7 维动作包括位置增量、旋转增量和夹爪控制。默认动作上限分别为 220、280、520 步，另有 10 步用于场景稳定。可用 `--max-steps` 覆盖总步数上限。测评使用 `env.check_success()` 判定，策略的输入不读取物体位姿、目标谓词或初始状态索引。
+`docs/submission/` 同目录提供可编辑的 Word 版。本地归档包 `outputs/agent.zip` 对应上一版材料。
+
+ZIP 根目录是 `agent.py` 和 `config.json`，附参赛模块、RGB 模板和官方 `model_api.py`。本地策略依赖 Python、NumPy 和 Pillow，模型配置留空时可离线运行。[官方开发包](https://uestcai.top/api/markdown-assets/fad01de7-8bec-4de9-85ad-72495f7625ce)
+
+策略接收官方的两路正向 128×128 JPEG 与本体状态，外部相机搜索、腕部确认和几何定位，逐步输出七维 `OSC_POSE` 动作。参赛策略不调用仿真器，不读深度、分割、物体真值、奖励或目标谓词。公开 RGB 模板用 `python -m scripts.calibrate_rgb` 离线生成：从固定的公开训练状态 9、13 裁剪物体外观并记录尺寸、相机参数，对应脚本和标注不进 ZIP；正式运行不读训练状态或物品布局。
+
+Windows 默认按公开练习包的状态 0/1/2 与种子 42/43/44 运行。验证已打包版本时，从题面下载开发包，解压到 `outputs/official-starter`，或用 `--kit` 指定目录。可在 Windows 直接运行官方加载器与练习脚本：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.practice_windows --package outputs/agent-generalization-v3.zip --output outputs/gen-v3-practice
+```
+
+官方录像需要 `ffmpeg`。可将 `ffmpeg.exe` 放到 `PATH`，或给本地虚拟环境安装 `imageio-ffmpeg`；这不是提交依赖。
+
+在 Linux 官方镜像中复跑时，将 `outputs/agent-generalization-v3.zip` 放到解压的官方开发包目录，再从该目录运行以下命令。使用新输出目录。有模型密钥时，移除 `--network none`，加 `-e UESTC_MODEL_API_KEY -e UESTC_MODEL_NAME` 从父进程读取密钥和模型名。
+
+```powershell
+docker run --rm --init --platform linux/amd64 --cpus 4 --memory 5g --network none -v "${PWD}:/workspace" --entrypoint python docker.io/streetartist/uestc-libero-controller -u /workspace/practice.py --package /workspace/agent-generalization-v3.zip --scenes /workspace/practice-scenes.json --output /workspace/practice-output
+```
+
+模型只在规则理解或识别不确定时解析技能和图像区域，不输出动作；正式测评走组织方注入的代理。每题最多尝试 12 次，整轮最多 60 次，单次等待上限 20 秒。无密钥或回复异常时保持本地恢复逻辑。
+
+本地评测用 `--task`、`--start`、`--seed`、`--episodes` 选择用例，JSONL 逐局记录达成步数、效率分及无效动作，`--video` 生成双视角 MP4。`generalization` 覆盖改写、换布局、换容器、堆叠、推拉和开关抽屉。`robustness` 增加参照物选碗、另一种堆叠顺序、客厅布局、不同柜型和连续开关抽屉。`language` 用同一公开任务的中英文改写测试空间关系与操作顺序。RGB-D 实验使用 `--backend rgbd --start 0 --episodes 50` 复现。
+
+当前提交包在 Windows 官方练习中分别用 83、99、163 步完成公开三题。控制推导、对照日志及泛化复测见 [双路 JPEG 验证记录](docs/jpeg-validation.md)。官方 Linux 镜像和真实模型调用仍待复测。
 
 ## DeepSeek 视觉定位对照
 
@@ -54,7 +80,7 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 
 项目根目录 `.env` 中配置 `DEEPSEEK_API_KEY`。命令会把指定场景的仿真截图和任务指令发送到 DeepSeek 官方 API，用 `deepseek-flash`（DeepSeek V4.1 Flash）返回目标中心的像素坐标。默认三个场景各发一次，可用 `--task` 和 `--init-index` 选择测试样本。本地策略运行无需密钥和网络。
 
-调研、实现和测评记录见 [技术报告](docs/technical-report.md)。
+早期 RGB-D 实现与独立模型定位对照见 [原型技术报告](docs/technical-report.md)。
 
 参考 [LIBERO 官方安装与任务示例](https://github.com/Lifelong-Robot-Learning/LIBERO#task) 和 [robosuite Windows 安装说明](https://github.com/ARISE-Initiative/robosuite/blob/master/docs/installation.md#installing-on-windows)。
 

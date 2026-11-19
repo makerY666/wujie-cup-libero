@@ -55,12 +55,12 @@ def fix_windows_robosuite():
         '    elif _SYSTEM == "Windows":\n        os.environ["MUJOCO_GL"] = "wgl"\n'
         '    else:\n        os.environ["MUJOCO_GL"] = "egl"',
     )
-    patch(
-        utils / "binding_utils.py",
-        "        model = mujoco.MjModel.from_xml_string(xml)",
-        "        from libero_challenge.windows_assets import load_model\n"
-        "        model = load_model(xml)",
-    )
+    bindings = utils / "binding_utils.py"
+    original = "        model = mujoco.MjModel.from_xml_string(xml)"
+    legacy = ("        from libero_challenge.windows_assets import load_model\n"
+              "        model = load_model(xml)")
+    loader = "        from scripts.windows_assets import load_model\n        model = load_model(xml)"
+    patch(bindings, legacy if legacy in bindings.read_text(encoding="utf-8") else original, loader)
     patch(
         utils / "log_utils.py",
         "import logging\n",
