@@ -20,20 +20,20 @@
   },
   "reports": {
     "technical_report_pdf": {
-      "bytes": 1619432,
-      "sha256": "17943978d95170ee0afbfd0e1fab3ad07c561c1c0d060eea2ac359bad41c447b"
+      "bytes": 1597113,
+      "sha256": "064e9c044969f1e86a2f888f5b99b302372ef07dffd050bb2da1ee077a4d6627"
     },
     "technical_report_docx": {
-      "bytes": 204561,
-      "sha256": "57257f782bba1a9e54008d4767de4b48e7d5fff96f33adb40a6028f8ca09165d"
+      "bytes": 205030,
+      "sha256": "ca42d8d5f72f6e117bdd7658e2fdcf7db151115bfa75bbd3c3ad4d5b3f1c5a6d"
     },
     "defense_guide_pdf": {
-      "bytes": 2183944,
-      "sha256": "9842cb71ec5eae943abe06bb57130914587b9aaaef14ed441ed95c074d46c7f3"
+      "bytes": 2185217,
+      "sha256": "fe4e49f114b279e9e984aeda33cb51ef132faf4b6a4bdcd459c8f12504ff50aa"
     },
     "defense_guide_docx": {
-      "bytes": 1010517,
-      "sha256": "a38cff75adcf2d67634cec1237c0dc5331b487286e8497712289f17b4663a7a3"
+      "bytes": 1010490,
+      "sha256": "00d11ac7421d6c3c04d7cd56ff93d5b3c4606cfe1fa4d118b4cebf2198163d5b"
     }
   },
   "evidence": {
