@@ -35,13 +35,19 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(set(config["model"]), {"name", "api_url", "api_key"})
                 self.assertFalse(any(config["model"].values()))
 
-    def test_published_zip_matches_current_source(self):
+    def test_published_zip_matches_current_source_contents(self):
         self.assertTrue(PUBLISHED.is_file())
+        manifest = json.loads((ROOT / "docs" / "submission" / "release-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(PUBLISHED.read_bytes()).hexdigest(),
+                         manifest["package"]["sha256"])
         with tempfile.TemporaryDirectory() as temp:
             rebuilt = Path(temp) / "rebuilt.zip"
-            digest = build(rebuilt)
-            self.assertEqual(digest, hashlib.sha256(PUBLISHED.read_bytes()).hexdigest())
-            self.assertEqual(rebuilt.read_bytes(), PUBLISHED.read_bytes())
+            build(rebuilt)
+            with zipfile.ZipFile(PUBLISHED) as published, zipfile.ZipFile(rebuilt) as fresh:
+                self.assertEqual(set(published.namelist()), set(fresh.namelist()))
+                for name in FILES:
+                    self.assertEqual(published.read(name), source_bytes(name))
+                    self.assertEqual(fresh.read(name), source_bytes(name))
 
     def test_published_zip_limits_and_paths(self):
         self.assertLessEqual(PUBLISHED.stat().st_size, 20 * 1024**2)

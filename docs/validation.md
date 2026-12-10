@@ -40,7 +40,8 @@ CI 在 Ubuntu 与 Windows、Python 3.8 与 3.11 上运行同一组测试，并�
 
 `scripts/package_agent.py` 现在对文本源码统一换行符为 LF，再写入固定时间戳的 ZIP；
 `rgb_templates.npz` 保持二进制原样。这样 Windows (`CRLF`) 与 Linux (`LF`) 检出的仓库
-可以生成字节一致的发布包。
+解压后的内容一致。同一 Python/zlib 环境下构建字节一致；跨平台 DEFLATE 压缩字节可能不同，
+因此发布文件的 SHA-256 以 manifest 为准，CI 同时校验包内内容与源码一致。
 
 发布包校验会检查：
 

@@ -61,7 +61,7 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 
 `docs/submission/` 同目录提供可编辑的 Word 版。本地归档包 `outputs/agent.zip` 对应上一版材料。
 
-ZIP 根目录是 `agent.py` 和 `config.json`，附参赛模块、RGB 模板和官方 `model_api.py`。本地策略依赖 Python、NumPy 和 Pillow，模型配置留空时可离线运行。打包脚本对文本源码统一为 LF、使用固定 ZIP 时间戳，Windows/Linux 可生成字节一致的包；`scripts/verify_release.py` 会核对发布包、源码、报告和冻结日志。[官方开发包](https://uestcai.top/api/markdown-assets/fad01de7-8bec-4de9-85ad-72495f7625ce)
+ZIP 根目录是 `agent.py` 和 `config.json`，附参赛模块、RGB 模板和官方 `model_api.py`。本地策略依赖 Python、NumPy 和 Pillow，模型配置留空时可离线运行。打包脚本对文本源码统一为 LF、使用固定 ZIP 时间戳；同一环境下构建字节一致，跨平台校验解压内容一致（压缩字节可能随 zlib 版本不同）。`scripts/verify_release.py` 会核对发布哈希、包内源码、报告和冻结日志。[官方开发包](https://uestcai.top/api/markdown-assets/fad01de7-8bec-4de9-85ad-72495f7625ce)
 
 策略接收官方的两路正向 128×128 JPEG 与本体状态，外部相机搜索、腕部确认和几何定位，逐步输出七维 `OSC_POSE` 动作。参赛策略不调用仿真器，不读深度、分割、物体真值、奖励或目标谓词。公开 RGB 模板用 `python -m scripts.calibrate_rgb` 离线生成：从固定的公开训练状态 9、13 裁剪物体外观并记录尺寸、相机参数，对应脚本和标注不进 ZIP；正式运行不读训练状态或物品布局。
 

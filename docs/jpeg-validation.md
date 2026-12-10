@@ -141,4 +141,4 @@ $$
 
 ## 自动化回归与发布校验
 
-上述接口检查已固化为 `tests/` 下的 31 项单元/打包测试，并由 GitHub Actions 在 Ubuntu/Windows、Python 3.8/3.11 上执行。`scripts/verify_release.py` 进一步核对冻结 ZIP 与当前源码、报告 PDF/DOCX、官方练习及回归/留出日志的哈希和统计；发布 manifest 见 [`submission/release-manifest.json`](submission/release-manifest.json)。打包脚本统一文本换行符为 LF，保证 Windows 与 Linux 检出后生成字节一致的 ZIP。详见 [自动化验证说明](validation.md)。
+上述接口检查已固化为 `tests/` 下的 31 项单元/打包测试，并由 GitHub Actions 在 Ubuntu/Windows、Python 3.8/3.11 上执行。`scripts/verify_release.py` 进一步核对冻结 ZIP 与当前源码、报告 PDF/DOCX、官方练习及回归/留出日志的哈希和统计；发布 manifest 见 [`submission/release-manifest.json`](submission/release-manifest.json)。打包脚本统一文本换行符为 LF，保证 Windows 与 Linux 检出后包内内容一致；跨平台压缩字节以发布 manifest 的 SHA-256 为准。详见 [自动化验证说明](validation.md)。
