@@ -11,6 +11,7 @@ import numpy as np
 from .environment import reset, scene
 from .jpeg import CAMERAS, IMAGE_SIZE, public_observation, valid_action
 from .practice_scenes import GROUPS
+from .scoring import score_targets, update_attainment
 from .smoke import ROOT
 
 
@@ -91,8 +92,7 @@ def run_case(agent, env, observation, case, definition, video):
             finished = metric_finishes(env, case, initial)
             if len(finished) != len(attainment):
                 raise ValueError("Unexpected number of public targets.")
-            for slot, done in enumerate(finished):
-                attainment[slot] = (attainment[slot] or steps) if done else None
+            update_attainment(attainment, steps, finished)
             if all(finished) and not case.measure_pull:
                 break
             if agent.policy.finished and (not case.measure_pull or index >= agent.policy.steps + 14):
@@ -100,9 +100,7 @@ def run_case(agent, env, observation, case, definition, video):
     finally:
         if writer is not None:
             writer.release()
-    completion = 60 * sum(value is not None for value in attainment) / case.targets
-    efficiency = sum(max(0., min(1., 1.5 - value / case.reference)) for value in attainment
-                     if value is not None) * 40 / case.targets
+    scores = score_targets(attainment, [case.reference] * case.targets)
     diagnostic = agent.policy
     success = all(attainment)
     error = None if success else diagnostic.failed or ("goal_not_satisfied" if diagnostic.finished else "step_limit")
@@ -110,8 +108,9 @@ def run_case(agent, env, observation, case, definition, video):
               "image_size": IMAGE_SIZE, "backend": "jpeg", "success": success,
               "steps": steps, "invalid_actions": invalid, "attempts": diagnostic.attempts,
               "model_calls": diagnostic.model.episode_calls, "attainment_steps": attainment,
-              "completion_score": round(completion, 4), "efficiency_score": round(efficiency, 4),
-              "normalized_episode_score": round(completion + efficiency, 4),
+              "completion_score": round(scores["completion_score"], 4),
+              "efficiency_score": round(scores["efficiency_score"], 4),
+              "normalized_episode_score": round(scores["automatic_score"], 4),
               "seconds": round(time.monotonic() - started, 3), "error": error}
     if path is not None:
         result["replay"] = str(path.relative_to(ROOT))

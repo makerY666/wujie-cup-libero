@@ -8,6 +8,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+TEXT_SUFFIXES = {".py", ".json", ".md", ".txt", ".yaml", ".yml"}
 FILES = ("agent.py", "config.json", "model_api.py",
          "libero_challenge/__init__.py", "libero_challenge/instructions.py",
          "libero_challenge/jpeg.py", "libero_challenge/model_fallback.py",
@@ -15,8 +16,16 @@ FILES = ("agent.py", "config.json", "model_api.py",
          "libero_challenge/rgb_vision.py", "libero_challenge/rgb_templates.npz")
 
 
+def source_bytes(name):
+    """Read source deterministically across Windows and Linux checkouts."""
+    data = (ROOT / name).read_bytes()
+    if Path(name).suffix.lower() not in TEXT_SUFFIXES:
+        return data
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def build(output):
-    files = {name: (ROOT / name).read_bytes() for name in FILES}
+    files = {name: source_bytes(name) for name in FILES}
     config = json.loads(files["config.json"])
     if (set(config) != {"model", "agent"} or set(config["model"]) != {"name", "api_url", "api_key"}
             or not isinstance(config["agent"], dict) or any(config["model"].values())):

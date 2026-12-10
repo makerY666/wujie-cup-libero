@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "package": {
+    "path": "outputs/agent-generalization-v3.zip",
+    "bytes": 1566388,
+    "sha256": "44367a24ed571955147edadb7679c14b5d78806d2e34cac02009256661f2eeec",
+    "files": [
+      "agent.py",
+      "config.json",
+      "model_api.py",
+      "libero_challenge/__init__.py",
+      "libero_challenge/instructions.py",
+      "libero_challenge/jpeg.py",
+      "libero_challenge/model_fallback.py",
+      "libero_challenge/rgb_geometry.py",
+      "libero_challenge/rgb_policy.py",
+      "libero_challenge/rgb_vision.py",
+      "libero_challenge/rgb_templates.npz"
+    ]
+  },
+  "reports": {
+    "technical_report_pdf": {
+      "bytes": 1619432,
+      "sha256": "17943978d95170ee0afbfd0e1fab3ad07c561c1c0d060eea2ac359bad41c447b"
+    },
+    "technical_report_docx": {
+      "bytes": 204561,
+      "sha256": "57257f782bba1a9e54008d4767de4b48e7d5fff96f33adb40a6028f8ca09165d"
+    },
+    "defense_guide_pdf": {
+      "bytes": 2183944,
+      "sha256": "9842cb71ec5eae943abe06bb57130914587b9aaaef14ed441ed95c074d46c7f3"
+    },
+    "defense_guide_docx": {
+      "bytes": 1010517,
+      "sha256": "a38cff75adcf2d67634cec1237c0dc5331b487286e8497712289f17b4663a7a3"
+    }
+  },
+  "evidence": {
+    "official_practice": {
+      "episodes": 3,
+      "successes": 3,
+      "steps": [
+        83,
+        99,
+        163
+      ],
+      "invalid_actions": 0,
+      "automatic_scores": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    "regression_generalization": {
+      "episodes": 24,
+      "successes": 24,
+      "steps_min": 77,
+      "steps_median": 119.0,
+      "steps_max": 391,
+      "invalid_actions": 0,
+      "model_calls": 0
+    },
+    "regression_robustness": {
+      "episodes": 24,
+      "successes": 24,
+      "steps_min": 81,
+      "steps_median": 143.0,
+      "steps_max": 516,
+      "invalid_actions": 0,
+      "model_calls": 0
+    },
+    "holdout_generalization": {
+      "episodes": 8,
+      "successes": 8,
+      "steps_min": 84,
+      "steps_median": 114.5,
+      "steps_max": 194,
+      "invalid_actions": 0,
+      "model_calls": 0
+    },
+    "holdout_robustness": {
+      "episodes": 8,
+      "successes": 8,
+      "steps_min": 83,
+      "steps_median": 145.0,
+      "steps_max": 466,
+      "invalid_actions": 0,
+      "model_calls": 0
+    },
+    "holdout_language": {
+      "episodes": 5,
+      "successes": 5,
+      "steps_min": 83,
+      "steps_median": 86,
+      "steps_max": 347,
+      "invalid_actions": 0,
+      "model_calls": 0
+    }
+  }
+}

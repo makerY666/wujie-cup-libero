@@ -138,3 +138,7 @@ $$
 冻结 ZIP 后再用未参与调参的状态 21、22（种子 211）复测 16 局：13/16 成功，0 无效动作。八项能力都至少成功一次；状态 21 的堆叠、推盘和开抽屉失败。拉汤罐的最终位移为 6.58、6.62 厘米。逐局数据见 `outputs/submission-holdout.jsonl`，复跑参数为 `--group generalization --start 21 --seed 211 --episodes 2 --video`。
 
 接口检查在 Windows Python 3.8 及仅安装 NumPy 1.26.4、Pillow 11.3.0 的 Python 3.11 环境通过，覆盖双路 JPEG、跨题清理、动作范围、坏图、未识别指令、无密钥、模型超时与非法回复。用本地模拟网关确认官方客户端发送双图、使用代理认证头且只接受结构化结果。没有调用真实模型，也没有运行官方 Linux 镜像。
+
+## 自动化回归与发布校验
+
+上述接口检查已固化为 `tests/` 下的 31 项单元/打包测试，并由 GitHub Actions 在 Ubuntu/Windows、Python 3.8/3.11 上执行。`scripts/verify_release.py` 进一步核对冻结 ZIP 与当前源码、报告 PDF/DOCX、官方练习及回归/留出日志的哈希和统计；发布 manifest 见 [`submission/release-manifest.json`](submission/release-manifest.json)。打包脚本统一文本换行符为 LF，保证 Windows 与 Linux 检出后生成字节一致的 ZIP。详见 [自动化验证说明](validation.md)。

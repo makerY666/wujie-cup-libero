@@ -1,5 +1,7 @@
 # 慧眼巧手 · 2026 无界杯赛题 C
 
+[![CI](https://github.com/makerY666/wujie-cup-libero/actions/workflows/ci.yml/badge.svg)](https://github.com/makerY666/wujie-cup-libero/actions/workflows/ci.yml)
+
 在 LIBERO 仿真中，根据自然语言指令、相机画面和机械臂状态控制 Panda 机械臂。
 
 | 命令参数 `--task` | 操作 | LIBERO 套件 | 默认任务编号 |
@@ -9,6 +11,17 @@
 | `soup-and-sauce` | 将字母汤罐和番茄酱放入篮子 | `libero_10` | 0 |
 
 代码按 LIBERO 的任务名称查找场景。场景映射依据赛题描述和 [LIBERO 官方任务表](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/libero/benchmark/libero_suite_task_map.py)，正式测评以组织方发放的配置为准。
+
+## 自动化验证
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts/verify_release.py
+```
+
+31 项测试覆盖指令解析、双路 JPEG 合约、几何、最终连续达成计分、模型回退和发布包隔离加载；
+发布校验核对 ZIP、报告与全部冻结日志的哈希和统计。CI 在 Ubuntu/Windows、Python 3.8/3.11 上运行。
+详见 [自动化验证说明](docs/validation.md) 与 [发布 manifest](docs/submission/release-manifest.json)。
 
 ## 安装
 
@@ -48,7 +61,7 @@ Linux 可用 `python3.8 scripts/setup.py` 安装，之后用 `./.venv/bin/python
 
 `docs/submission/` 同目录提供可编辑的 Word 版。本地归档包 `outputs/agent.zip` 对应上一版材料。
 
-ZIP 根目录是 `agent.py` 和 `config.json`，附参赛模块、RGB 模板和官方 `model_api.py`。本地策略依赖 Python、NumPy 和 Pillow，模型配置留空时可离线运行。[官方开发包](https://uestcai.top/api/markdown-assets/fad01de7-8bec-4de9-85ad-72495f7625ce)
+ZIP 根目录是 `agent.py` 和 `config.json`，附参赛模块、RGB 模板和官方 `model_api.py`。本地策略依赖 Python、NumPy 和 Pillow，模型配置留空时可离线运行。打包脚本对文本源码统一为 LF、使用固定 ZIP 时间戳，Windows/Linux 可生成字节一致的包；`scripts/verify_release.py` 会核对发布包、源码、报告和冻结日志。[官方开发包](https://uestcai.top/api/markdown-assets/fad01de7-8bec-4de9-85ad-72495f7625ce)
 
 策略接收官方的两路正向 128×128 JPEG 与本体状态，外部相机搜索、腕部确认和几何定位，逐步输出七维 `OSC_POSE` 动作。参赛策略不调用仿真器，不读深度、分割、物体真值、奖励或目标谓词。公开 RGB 模板用 `python -m scripts.calibrate_rgb` 离线生成：从固定的公开训练状态 9、13 裁剪物体外观并记录尺寸、相机参数，对应脚本和标注不进 ZIP；正式运行不读训练状态或物品布局。
 
